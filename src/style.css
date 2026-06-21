@@ -315,6 +315,56 @@ html, body {
   font-size: 14px;
 }
 
+.safety-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(145deg, #1a1a3a, #050520);
+  border: 1px solid #2a2a5a;
+  border-radius: 4px;
+  color: #6688ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-shadow: 0 0 6px rgba(102, 136, 255, 0.5);
+}
+
+.safety-button:hover {
+  background: linear-gradient(145deg, #2a2a5a, #0a0a30);
+  box-shadow: 0 0 12px rgba(102, 136, 255, 0.3);
+}
+
+.safety-button.active {
+  background: linear-gradient(145deg, #1a4a2a, #052010);
+  border-color: #2a8a5a;
+  color: #44ffaa;
+  text-shadow: 0 0 6px rgba(68, 255, 170, 0.5);
+  box-shadow: 0 0 12px rgba(68, 255, 170, 0.2);
+}
+
+.safety-icon {
+  font-size: 14px;
+}
+
+.low-flicker .signal-name,
+.low-flicker .signal-description {
+  animation: none;
+  opacity: 1;
+}
+
+.low-flicker .weather-icon {
+  animation: none;
+  opacity: 1;
+}
+
+.low-flicker .binary-stream {
+  opacity: 0.9;
+}
+
 .instructions {
   text-align: center;
   color: #4a443a;

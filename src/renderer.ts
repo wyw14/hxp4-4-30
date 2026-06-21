@@ -8,6 +8,7 @@ export interface RendererUniforms {
   signalColor: [number, number, number];
   rainIntensity: number;
   flash: boolean;
+  lowFlicker: boolean;
 }
 
 export class CRTRenderer {
@@ -23,6 +24,7 @@ export class CRTRenderer {
     u_vhsTint: WebGLUniformLocation | null;
     u_signalColor: WebGLUniformLocation | null;
     u_rainIntensity: WebGLUniformLocation | null;
+    u_lowFlicker: WebGLUniformLocation | null;
   };
 
   constructor(canvas: HTMLCanvasElement) {
@@ -54,7 +56,8 @@ export class CRTRenderer {
       u_distortionAmount: gl.getUniformLocation(this.program, 'u_distortionAmount'),
       u_vhsTint: gl.getUniformLocation(this.program, 'u_vhsTint'),
       u_signalColor: gl.getUniformLocation(this.program, 'u_signalColor'),
-      u_rainIntensity: gl.getUniformLocation(this.program, 'u_rainIntensity')
+      u_rainIntensity: gl.getUniformLocation(this.program, 'u_rainIntensity'),
+      u_lowFlicker: gl.getUniformLocation(this.program, 'u_lowFlicker')
     };
 
     this.resize();
@@ -138,6 +141,7 @@ export class CRTRenderer {
   render(params: RendererUniforms): void {
     const gl = this.gl;
     const time = (performance.now() - this.startTime) / 1000;
+    const lowFlickerVal = params.lowFlicker ? 1.0 : 0.0;
 
     gl.useProgram(this.program);
     gl.clearColor(0, 0, 0, 1);
@@ -150,10 +154,11 @@ export class CRTRenderer {
     gl.uniform1f(this.uniforms.u_vhsTint, params.vhsTint);
     gl.uniform3fv(this.uniforms.u_signalColor, params.signalColor);
     gl.uniform1f(this.uniforms.u_rainIntensity, params.rainIntensity);
+    gl.uniform1f(this.uniforms.u_lowFlicker, lowFlickerVal);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    if (params.flash) {
+    if (params.flash && !params.lowFlicker) {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.clearColor(1, 1, 1, 0.35);

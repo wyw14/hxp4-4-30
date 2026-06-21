@@ -26,6 +26,7 @@ class Game {
   private smoothedStatic: number = 1;
   private smoothedVhsTint: number = 0;
   private smoothedSignalColor: [number, number, number] = [0.08, 0.08, 0.1];
+  private lowFlickerMode: boolean = false;
 
   private foundSignals: Set<string> = new Set();
   private signalOverlayActive: boolean = false;
@@ -40,6 +41,8 @@ class Game {
     binaryStream: HTMLElement;
     foundCount: HTMLElement;
     audioToggle: HTMLButtonElement;
+    safetyToggle: HTMLButtonElement;
+    tvFrame: HTMLElement;
   };
 
   constructor() {
@@ -61,7 +64,9 @@ class Game {
       signalDescription: get('signalOverlay').querySelector('.signal-description') as HTMLElement,
       binaryStream: get('signalOverlay').querySelector('.binary-stream') as HTMLElement,
       foundCount: get('foundCount'),
-      audioToggle: get('audioToggle') as HTMLButtonElement
+      audioToggle: get('audioToggle') as HTMLButtonElement,
+      safetyToggle: get('safetyToggle') as HTMLButtonElement,
+      tvFrame: document.querySelector('.tv-frame') as HTMLElement
     };
   }
 
@@ -117,6 +122,12 @@ class Game {
       this.audioManager.resume();
       const enabled = this.audioManager.toggle();
       this.elements.audioToggle.classList.toggle('active', enabled);
+    });
+
+    this.elements.safetyToggle.addEventListener('click', () => {
+      this.lowFlickerMode = !this.lowFlickerMode;
+      this.elements.safetyToggle.classList.toggle('active', this.lowFlickerMode);
+      this.elements.tvFrame.classList.toggle('low-flicker', this.lowFlickerMode);
     });
 
     window.addEventListener('resize', () => {
@@ -209,7 +220,8 @@ class Game {
           vhsTint: this.smoothedVhsTint,
           signalColor: this.smoothedSignalColor,
           rainIntensity: weatherResult.rainIntensity,
-          flash: weatherResult.flash
+          flash: weatherResult.flash,
+          lowFlicker: this.lowFlickerMode
         });
       }
 
